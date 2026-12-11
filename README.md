@@ -1,58 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# M-Space — AI-Powered Business Planner & Smart Financial Calculator
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**M-Space** adalah aplikasi web *command center* bisnis dan keuangan berbasis AI yang dirancang khusus untuk **Gen Z Entrepreneur** (UMKM muda, F&B, *thrifting/streetwear*, *digital creator*, dan *micro-brand*). Platform ini menggabungkan 6 kalkulator finansial presisi, AI Co-Pilot strategis (dengan dukungan Gemini API dan Ollama lokal), modul operasional harian, serta analitik kesehatan bisnis dalam satu antarmuka bertema *Tactical Telemetry HUD*.
 
-## About Laravel
+- **Live Demo:** [https://m-space.my.id/login](https://m-space.my.id/login)
+- **Pengembang:** Maulana Ahmad Khairunnas (`NIM: 260558302023`) — TRPL-1A, Politeknik IDN Bogor
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. 6 Smart Financial Calculators (`MOD-01`)
+- **Kalkulator HPP Otomatis (COGS Engine):** Menghitung Harga Pokok Penjualan per unit berdasarkan komponen bahan baku, kemasan, tenaga kerja, dan overhead yang tersinkronisasi langsung dengan data produk.
+- **Smart Pricing & Margin Simulator:** Simulasi harga jual optimal dengan kalkulasi potongan biaya platform (*Direct*, *Shopee*, *TikTok Shop*, *GoFood/GrabFood*).
+- **Kalkulator BEP (Break-Even Point):** Menghitung titik impas dalam unit terjual maupun nominal omzet (Rp).
+- **Budgeting & Modal Awal Planner:** Perencanaan alokasi modal awal (CapEx, OpEx, stok awal, dana darurat, dan marketing).
+- **Kalkulator Promo & Diskon:** Simulasi skema promo (*Bundling*, *B1G1*, *Coret Harga*) untuk memastikan margin tetap positif.
+- **Kalkulator Gaji & Profit Sharing:** Simulasi pembagian gaji *founder*, kas ditahan, dan distribusi dividen berbasis ekuitas.
 
-## Learning Laravel
+### 2. 5 AI Co-Pilot & Floating Copilot (`MOD-02`)
+- **AI Business Idea Generator**, **AI Copywriting & Caption Generator**, **AI Financial Roaster & Advisor**, **AI Competitor & SWOT Analyzer**, serta **AI Brand Name & Slogan Maker**.
+- **Omnipresent AI Copilot Widget:** Asisten mengambang yang membaca konteks data bisnis aktual pengguna dari database, mendukung Gemini API dan Ollama lokal.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. 5 Modul Operasional & Manajemen (`MOD-03`)
+- **Cashflow Tracker:** Pencatatan pemasukan & pengeluaran harian beserta filter rentang tanggal.
+- **Manajemen Stok & Inventory Alert:** CRUD produk lengkap dengan SKU, HPP, harga jual, dan indikator *low-stock alert*.
+- **Invoice & Struk Digital Generator:** Pembuatan tagihan otomatis dengan ekspor PDF (DomPDF) dan tombol kirim via WhatsApp.
+- **Target Omzet & Milestone Tracker:** Pelacakan progres target finansial dengan estimasi *run-rate* harian.
+- **Mini CRM (Database Pelanggan):** Manajemen data pelanggan dan histori transaksi.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 4. Analitik, Edukasi & Ekosistem (`MOD-04`)
+- **Interactive Financial Dashboard:** Grafik tren arus kas menggunakan Chart.js dan indikator **Business Health Score (0–100)**.
+- **Export Laporan (PDF & Excel `.xlsx`):** Ekspor rekap laporan menggunakan `barryvdh/laravel-dompdf` dan `maatwebsite/excel`.
+- **Gen-Z Business Academy & Community Forum:** Modul pembelajaran mikro (dikelola Admin) serta forum diskusi & *pitching wall*.
+- **Multi-Role RBAC & Light/Dark HUD:** Pemisahan hak akses `user` dan `admin`, onboarding wizard 5 langkah, serta toggle tema *Alabaster Light* & *Tactical Charcoal Dark*.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Teknologi yang Digunakan
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Backend:** PHP `^8.3`, Laravel Framework `^13.17`, Laravel Breeze `^2.4`
+- **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Chart.js `^4.6`
+- **Database:** MySQL / SQLite
+- **Ekspor Dokumen:** `barryvdh/laravel-dompdf`, `maatwebsite/excel`
+- **AI Integration:** Gemini API & Local Ollama LLM
+- **Build Tool & Testing:** Vite `^8.0`, PHPUnit `^12.5`
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
+## Struktur Folder Project
+
+```text
+project-m-space-maulana-260558302023/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/    # Controller kalkulator, AI, operasional, dashboard & admin
+│   │   └── Middleware/     # RoleMiddleware & proteksi akses
+│   └── Models/             # Model Eloquent (User, Product, Transaction, Invoice, dll.)
+├── config/                 # Konfigurasi aplikasi Laravel
+├── database/
+│   ├── migrations/         # Skema 11+ tabel database
+│   └── seeders/            # Seeder akun demo & modul academy
+├── public/                 # Asset publik & entry point index.php
+├── resources/
+│   ├── views/              # Blade templates (dashboard, kalkulator, AI, laporan, admin)
+│   ├── css/                # Stylesheet Tailwind CSS
+│   └── js/                 # Script Vite & Alpine.js
+├── routes/
+│   └── web.php             # Definisi seluruh routing web & AI copilot
+├── tests/                  # Automated tests (PHPUnit)
+├── composer.json           # Dependensi PHP & Composer
+├── package.json            # Dependensi Node.js & Vite
+└── PRD.md                  # Product Requirements Document lengkap
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Cara Instalasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Clone repository:**
+   ```bash
+   git clone https://github.com/lankep1745/project-m-space-maulana-260558302023.git
+   cd project-m-space-maulana-260558302023
+   ```
 
-## Code of Conduct
+2. **Install dependensi PHP dan Node.js:**
+   ```bash
+   composer install
+   npm install
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Konfigurasi file `.env`:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi database (`DB_CONNECTION`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`) serta API key AI (`GEMINI_API_KEY` atau `OLLAMA_URL`) di dalam file `.env`.
 
-## Security Vulnerabilities
+4. **Jalankan migrasi dan seeder database:**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Cara Menjalankan Project
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Build asset frontend (atau jalankan dev server Vite):**
+   ```bash
+   npm run dev
+   ```
+   *(Untuk production: `npm run build`)*
+
+2. **Jalankan server Laravel di terminal terpisah:**
+   ```bash
+   php artisan serve
+   ```
+   Atau gunakan perintah gabungan bawaan project:
+   ```bash
+   composer run dev
+   ```
+
+3. Buka browser dan akses:
+   `http://127.0.0.1:8000`
