@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    body {
+        @apply bg-[#F8F7FC] text-slate-900 dark:bg-[#0F0E17] dark:text-slate-100 antialiased selection:bg-violet-600 selection:text-white;
+    }
+}
+
+@layer utilities {
+    .hud-border {
+        @apply border border-slate-200 dark:border-white/10 rounded-xl;
+    }
+
+    .hud-panel {
+        @apply bg-white dark:bg-[#181626] border border-slate-100 dark:border-white/10 rounded-2xl shadow-sm;
+    }
+
+    .hud-label {
+        @apply text-xs font-semibold text-slate-500 dark:text-slate-400;
+    }
+
+    .hud-metric {
+        @apply font-sans tabular-nums tracking-tight;
+    }
+
+    .hud-grid-bg {
+        @apply bg-[#F8F7FC] dark:bg-[#0F0E17];
+    }
+
+    .saas-card {
+        @apply bg-white dark:bg-[#181626] border border-slate-100 dark:border-white/10 rounded-2xl shadow-sm;
+    }
+
+    .saas-input {
+        @apply w-full px-3.5 py-2.5 text-sm bg-slate-50 dark:bg-[#0F0E17] border border-slate-200 dark:border-white/10 rounded-xl focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none transition-colors;
+    }
+
+    .saas-btn {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold shadow-sm transition-all;
+    }
+}
+
+/* Gentle Status Pulse */
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+.animate-pulse-dot {
+    animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Smooth Modern Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7C3AED;
+}
