@@ -16,11 +16,10 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TargetController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
-});
+Route::view('/', 'public.home')->name('public.home');
+Route::view('/fitur', 'public.features')->name('public.features');
+Route::view('/preview', 'public.preview')->name('public.preview');
+Route::view('/tentang', 'public.about')->name('public.about');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
