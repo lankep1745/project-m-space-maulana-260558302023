@@ -8,7 +8,7 @@ use Throwable;
 
 class AiGatewayService
 {
-    public const ENGINE_GROQ = 'GROQ LLAMA 3.3 // ONLINE';
+    public const ENGINE_GROQ = 'GROQ AI // ONLINE';
     public const ENGINE_GEMINI = 'GEMINI 2.5 FLASH // ONLINE';
     public const ENGINE_OLLAMA = 'OLLAMA LOCAL // ONLINE';
     public const ENGINE_OFFLINE = 'LOCAL TELEMETRY // OFFLINE';
@@ -64,7 +64,7 @@ class AiGatewayService
      */
     private function callGroq(string $apiKey, string $systemPrompt, string $message, array $history = []): ?string
     {
-        $model = config('services.groq.model', 'llama-3.3-70b-versatile');
+        $model = config('services.groq.model', 'openai/gpt-oss-120b');
         $endpoint = 'https://api.groq.com/openai/v1/chat/completions';
 
         $messages = [
@@ -89,7 +89,7 @@ class AiGatewayService
                     'model' => $model,
                     'messages' => $messages,
                     'temperature' => 0.7,
-                    'max_tokens' => 800,
+                    'max_tokens' => 1500,
                 ]);
 
             if (! $response->successful()) {

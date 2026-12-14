@@ -313,7 +313,7 @@ class OnboardingAndCopilotTest extends TestCase
     public function test_ai_copilot_uses_groq_as_primary_engine_when_configured(): void
     {
         config(['services.groq.api_key' => 'gsk_test_key_123']);
-        config(['services.groq.model' => 'llama-3.3-70b-versatile']);
+        config(['services.groq.model' => 'openai/gpt-oss-120b']);
 
         Http::fake([
             'api.groq.com/openai/v1/chat/completions' => Http::response([
@@ -350,9 +350,9 @@ class OnboardingAndCopilotTest extends TestCase
 
             return $req->url() === 'https://api.groq.com/openai/v1/chat/completions'
                 && $req->hasHeader('Authorization', 'Bearer gsk_test_key_123')
-                && data_get($body, 'model') === 'llama-3.3-70b-versatile'
+                && data_get($body, 'model') === 'openai/gpt-oss-120b'
                 && data_get($body, 'temperature') === 0.7
-                && data_get($body, 'max_tokens') === 800
+                && data_get($body, 'max_tokens') === 1500
                 && count(data_get($body, 'messages', [])) === 4;
         });
     }
